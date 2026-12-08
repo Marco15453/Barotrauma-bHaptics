@@ -1,4 +1,4 @@
 <?xml version="1.0" encoding="utf-8"?>
-<contentpackage name="MyModName" modversion="1.0" corepackage="false">
+<contentpackage name="bHaptics Integration" modversion="1.0" corepackage="false">
     <Text file="%ModDir%/Texts/English.xml" />
 </contentpackage>

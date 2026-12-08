@@ -10,7 +10,7 @@
         <GenerateTargetFrameworkAttribute>false</GenerateTargetFrameworkAttribute>
     </PropertyGroup>
 
-    <Import Project="../Build.props"/>
+    <Import Project="../Build.props" />
 
     <Target Name="CopyFiles" AfterTargets="Build">
         <ItemGroup>
