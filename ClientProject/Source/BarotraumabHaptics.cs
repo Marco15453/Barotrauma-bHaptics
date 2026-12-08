@@ -3,19 +3,19 @@ using Barotrauma.LuaCs;
 using HarmonyLib;
 using tact_csharp2;
 
-namespace bHapticsIntegration
+namespace BarotraumabHaptics
 {
-    public partial class bHapticsIntegration : IAssemblyPlugin
+    public partial class BarotraumabHaptics : IAssemblyPlugin
     {
         private Harmony harmony;
 
         public void Initialize()
         {
-            BhapticsSDK2Wrapper.registryAndInit("", "", "bHapticsIntegration");
+            BhapticsSDK2Wrapper.registryAndInit("", "", "Barotrauma-bHaptics");
 
             Task.Run(WaitForbHapticsPlayer);
 
-            harmony = new Harmony("com.ifnotpetya.barotrauma.bhaptics");
+            harmony = new Harmony("com.ifnotpetya.barotraumabhaptics");
             harmony.PatchAll();
 
             LuaCsLogger.LogMessage("bHaptics Mod erfolgreich geladen!");

@@ -8,9 +8,9 @@
     </ItemGroup>
     
     <PropertyGroup>
-        <ModDeployDir>C:\Program Files (x86)\Steam\steamapps\common\Barotrauma\LocalMods\bHaptics_Integration\</ModDeployDir>
-        <AssemblyName>bHapticsIntegration</AssemblyName>
-        <RootNamespace>bHapticsIntegration</RootNamespace>
+        <ModDeployDir>C:\Program Files (x86)\Steam\steamapps\common\Barotrauma\LocalMods\Barotrauma_bHaptics\</ModDeployDir>
+        <AssemblyName>BarotraumabHaptics</AssemblyName>
+        <RootNamespace>BarotraumabHaptics</RootNamespace>
         <GenerateDocumentationFile>False</GenerateDocumentationFile>
         <AssemblyVersion>0.0.0.1</AssemblyVersion>
         <FileVersion>0.0.0.1</FileVersion>
