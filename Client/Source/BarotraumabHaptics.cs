@@ -10,7 +10,7 @@ namespace BarotraumabHaptics
 {
     public partial class BarotraumabHaptics : IAssemblyPlugin, IEventUpdate
     {
-        private Harmony harmony;
+        private Harmony? harmony;
         private readonly Stopwatch _connectionTimer = Stopwatch.StartNew();
 
         private string bHaptics_apiKey = "6x9EqIMqD7SexibiynMN";
@@ -58,6 +58,7 @@ namespace BarotraumabHaptics
             _connectionTimer.Stop();
             harmony?.UnpatchSelf();
             ConnectionManager.Dispose();
+            harmony = null;
         }
 
         private void OnConnectionStateChanged(ConnectionManager.ConnectionState prevState, ConnectionManager.ConnectionState newState)
