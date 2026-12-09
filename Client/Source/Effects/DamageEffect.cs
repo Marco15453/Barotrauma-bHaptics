@@ -6,7 +6,7 @@ using System.Linq;
 using System.Text;
 using System.Threading.Tasks;
 
-namespace BarotraumabHaptics.Source.Utils
+namespace BarotraumabHaptics.Source.Effects
 {
     public static class DamageEffect
     {

@@ -1,8 +1,12 @@
 ﻿using Barotrauma;
+using FarseerPhysics;
 using HarmonyLib;
+using Microsoft.CodeAnalysis;
 using Microsoft.Xna.Framework;
+using Sigil;
 using tact_csharp2;
-using static BarotraumabHaptics.Source.Utils.DamageEffect;
+using static BarotraumabHaptics.Source.Effects.DamageEffect;
+using static BarotraumabHaptics.Source.Utilities.Methods;
 
 namespace BarotraumabHaptics.Source.Patches
 {
@@ -26,9 +30,7 @@ namespace BarotraumabHaptics.Source.Patches
 
             float relativeX = worldPosition.X - hitLimb.WorldPosition.X;
             float relativeY = worldPosition.Y - hitLimb.WorldPosition.Y;
-
             float facingX = relativeX * __instance.AnimController.Dir;
-
             float angleX = facingX < 0f ? 180f : 0;
 
             bool angleAxis = false;
@@ -37,7 +39,9 @@ namespace BarotraumabHaptics.Source.Patches
             if (damageEvent == DAMAGE_EVENT.TORSO || damageEvent == DAMAGE_EVENT.WRAIST)
                 angleAxis = true;
 
-            BhapticsSDK2Wrapper.playParam(GetEventId(damageEvent), -1, GetEventIntensity(__result.Damage), 1f, angleAxis ? angleX : 0f, 0f);
+            float offsetY = damageEvent == DAMAGE_EVENT.TORSO ? GetTorsoOffset(hitLimb, worldPosition) : 0f;
+
+            BhapticsSDK2Wrapper.playParam(GetEventId(damageEvent), -1, GetEventIntensity(__result.Damage), 1f, angleAxis ? angleX : 0f, offsetY);
 
             LuaCsLogger.LogMessage(
                 $"[bHaptics] " +

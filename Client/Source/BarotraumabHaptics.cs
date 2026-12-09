@@ -8,6 +8,7 @@ namespace BarotraumabHaptics
     public partial class BarotraumabHaptics : IAssemblyPlugin
     {
         private Harmony harmony;
+        private CoroutineHandle coroutineHandle;
 
         private String bHaptics_apiKey = "6x9EqIMqD7SexibiynMN";
         private String bHaptics_applicationKey = "6b17d09064e0f1a748ba1484";
@@ -15,6 +16,7 @@ namespace BarotraumabHaptics
         public void Initialize()
         {
             BhapticsSDK2Wrapper.registryAndInit(bHaptics_apiKey, bHaptics_applicationKey, "Barotrauma");
+            
 
             Task.Run(WaitForbHapticsPlayer);
 
