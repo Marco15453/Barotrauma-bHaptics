@@ -13,8 +13,8 @@ namespace BarotraumabHaptics
         private Harmony harmony;
         private readonly Stopwatch _connectionTimer = Stopwatch.StartNew();
 
-        private String bHaptics_apiKey = "6x9EqIMqD7SexibiynMN";
-        private String bHaptics_applicationKey = "6b17d09064e0f1a748ba1484";
+        private string bHaptics_apiKey = "6x9EqIMqD7SexibiynMN";
+        private string bHaptics_applicationKey = "6b17d09064e0f1a748ba1484";
 
         public void Initialize()
         {

@@ -28,7 +28,4 @@ Global
 	GlobalSection(ExtensibilityGlobals) = postSolution
 		SolutionGuid = {E27B0EAB-13FF-47B7-A220-FC2E86D315C9}
 	EndGlobalSection
-	GlobalSection(SharedMSBuildProjectFiles) = preSolution
-		SharedProject\SharedProject.projitems*{a2b1e2a9-2467-4672-b674-863a567e8484}*SharedItemsImports = 5
-	EndGlobalSection
 EndGlobal

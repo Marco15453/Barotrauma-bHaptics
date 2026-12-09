@@ -21,9 +21,6 @@ namespace BarotraumabHaptics.Source.Managers
         public static ConnectionState State { get; private set; } = ConnectionState.Uninitialized;
         public static bool IsConnected => State == ConnectionState.Connected;
 
-        private static float _checkTimer;
-        
-
         public static void Refresh()
         {
             if (State == ConnectionState.Disposed)

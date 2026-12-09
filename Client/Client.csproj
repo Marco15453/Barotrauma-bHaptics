@@ -1,4 +1,9 @@
 ﻿<Project Sdk="Microsoft.NET.Sdk">
+  <PropertyGroup>
+    <PlatformName>Windows</PlatformName>
+    <BuildTarget>Client</BuildTarget>
+  </PropertyGroup>
+
   <Import Project="../Build.props" />
   
   <PropertyGroup Condition="'$(Configuration)|$(Platform)'=='Debug|x64'">
@@ -9,11 +14,6 @@
   <PropertyGroup Condition="'$(Configuration)|$(Platform)'=='Release|x64'">
     <DefineConstants>TRACETRACE;CLIENT;WINDOWS</DefineConstants>
     <TreatWarningsAsErrors>False</TreatWarningsAsErrors>
-  </PropertyGroup>
-
-  <PropertyGroup>
-    <PlatformName>Windows</PlatformName>
-    <BuildTarget>Client</BuildTarget>
   </PropertyGroup>
 
   <Target Name="CopyFiles" AfterTargets="Build">
