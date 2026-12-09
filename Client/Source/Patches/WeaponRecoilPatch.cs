@@ -1,0 +1,36 @@
+﻿using Barotrauma;
+using Barotrauma.Items.Components;
+using BarotraumabHaptics.Source.Managers;
+using HarmonyLib;
+
+namespace BarotraumabHaptics.Source.Patches
+{
+    [HarmonyPatch(typeof(RangedWeapon), nameof(RangedWeapon.Use))]
+    internal static class WeaponRecoilPatch
+    {
+        [HarmonyPostfix]
+        private static void Postfix(RangedWeapon __instance, Character character, bool __result)
+        {
+            if (!__result)
+                return;
+
+            if (character == null || character != Character.Controlled)
+                return;
+
+            Item weapon = __instance.Item;
+            bool isLeftHand = character.Inventory.IsInLimbSlot(weapon, InvSlotType.LeftHand);
+            bool isRightHand = character.Inventory.IsInLimbSlot(weapon, InvSlotType.RightHand);
+
+            string? hand = WeaponsManager.GetWeaponHand(isLeftHand, isRightHand);
+            WeaponsManager.WeaponType weaponType = WeaponsManager.GetWeaponType(weapon);
+            if (hand == null || weaponType == WeaponsManager.WeaponType.None)
+                return;
+
+            string eventId = $"recoil_{weaponType.ToString().ToLowerInvariant()}_{hand}";
+            if(weaponType != WeaponsManager.WeaponType.Unknown)
+                HapticManager.PlayEffect(eventId);
+
+            LuaCsLogger.LogMessage($"[bHaptics] Weapon: {weapon.Prefab.Identifier} | Left: {isLeftHand} | Right: {isRightHand}");
+        }
+    }
+}

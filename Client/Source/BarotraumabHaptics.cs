@@ -32,12 +32,12 @@ namespace BarotraumabHaptics
 
         public void OnLoadCompleted()
         {
-
+            // Currently not required
         }
 
         public void PreInitPatching()
         {
-
+            // Currently not required
         }
 
         public void OnUpdate(double deltaTime)
