@@ -1,14 +1,17 @@
 ﻿using Barotrauma;
 using Barotrauma.LuaCs;
+using Barotrauma.LuaCs.Events;
+using BarotraumabHaptics.Source.Managers;
 using HarmonyLib;
+using System.Diagnostics;
 using tact_csharp2;
 
 namespace BarotraumabHaptics
 {
-    public partial class BarotraumabHaptics : IAssemblyPlugin
+    public partial class BarotraumabHaptics : IAssemblyPlugin, IEventUpdate
     {
         private Harmony harmony;
-        private CoroutineHandle coroutineHandle;
+        private readonly Stopwatch _connectionTimer = Stopwatch.StartNew();
 
         private String bHaptics_apiKey = "6x9EqIMqD7SexibiynMN";
         private String bHaptics_applicationKey = "6b17d09064e0f1a748ba1484";
@@ -16,20 +19,15 @@ namespace BarotraumabHaptics
         public void Initialize()
         {
             BhapticsSDK2Wrapper.registryAndInit(bHaptics_apiKey, bHaptics_applicationKey, "Barotrauma");
-            
 
-            Task.Run(WaitForbHapticsPlayer);
+            LuaCsSetup.Instance.EventService.Subscribe<IEventUpdate>(this);
 
             harmony = new Harmony("com.ifnotpetya.barotraumabhaptics");
             harmony.PatchAll();
 
-            LuaCsLogger.LogMessage("bHaptics Mod erfolgreich geladen!");
-        }
+            ConnectionManager.StateChanged += OnConnectionStateChanged;
 
-        private void OnbHapticsLoadedCompleted()
-        {
-            LuaCsLogger.LogMessage("bHaptics Player connected!");
-            BhapticsSDK2Wrapper.play("game_start");
+            LuaCsLogger.LogMessage("bHaptics Mod erfolgreich geladen!");
         }
 
         public void OnLoadCompleted()
@@ -42,25 +40,30 @@ namespace BarotraumabHaptics
 
         }
 
-        public void Dispose()
+        public void OnUpdate(double deltaTime)
         {
-            harmony?.UnpatchSelf();
-            BhapticsSDK2Wrapper.bHapticsShutdown();
+            if (_connectionTimer.ElapsedMilliseconds < 1000)
+                return;
+
+            _connectionTimer.Restart();
+
+            ConnectionManager.Refresh();
+            DeviceManager.Refresh();
         }
 
-        private async Task WaitForbHapticsPlayer()
+        public void Dispose()
         {
-            int attempts = 0;
-            while (!BhapticsSDK2Wrapper.wsIsConnected() && attempts < 50)
-            {
-                await Task.Delay(100);
-                attempts++;
-            }
+            LuaCsSetup.Instance.EventService.Unsubscribe<IEventUpdate>(this);
+            ConnectionManager.StateChanged -= OnConnectionStateChanged;
+            _connectionTimer.Stop();
+            harmony?.UnpatchSelf();
+            ConnectionManager.Dispose();
+        }
 
-            if (BhapticsSDK2Wrapper.wsIsConnected())
-                OnbHapticsLoadedCompleted();
-            else
-                LuaCsLogger.LogError("bHaptics Player has not been connected successfully! Make sure bHaptics Player is running in the background!");
+        private void OnConnectionStateChanged(ConnectionManager.ConnectionState prevState, ConnectionManager.ConnectionState newState)
+        {
+            if (newState == ConnectionManager.ConnectionState.Connected)
+                HapticManager.PlayEffect("game_start");
         }
     }
 }

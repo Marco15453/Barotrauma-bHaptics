@@ -1,0 +1,26 @@
+﻿using Barotrauma;
+using tact_csharp2;
+
+namespace BarotraumabHaptics.Source.Managers
+{
+    public static class HapticManager
+    {
+        public static bool CanPlayEffect => ConnectionManager.IsConnected;
+
+        public static int PlayEffect(string eventId, float intensity = 1f, float duration = 1f, float angleX = 0f, float offsetY = 0f)
+        {
+            if (!CanPlayEffect)
+                return -1;
+
+            try
+            {
+                return BhapticsSDK2Wrapper.playParam(eventId, -1, intensity, duration, angleX, offsetY);
+            }
+            catch(Exception e)
+            {
+                LuaCsLogger.LogError($"[bHaptics] Playback failed: {e.Message}");
+                return -1;
+            }
+        }
+    }
+}
