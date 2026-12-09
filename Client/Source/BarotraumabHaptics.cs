@@ -9,9 +9,12 @@ namespace BarotraumabHaptics
     {
         private Harmony harmony;
 
+        private String bHaptics_apiKey = "6x9EqIMqD7SexibiynMN";
+        private String bHaptics_applicationKey = "6b17d09064e0f1a748ba1484";
+
         public void Initialize()
         {
-            BhapticsSDK2Wrapper.registryAndInit("", "", "Barotrauma-bHaptics");
+            BhapticsSDK2Wrapper.registryAndInit(bHaptics_apiKey, bHaptics_applicationKey, "Barotrauma");
 
             Task.Run(WaitForbHapticsPlayer);
 
@@ -19,6 +22,12 @@ namespace BarotraumabHaptics
             harmony.PatchAll();
 
             LuaCsLogger.LogMessage("bHaptics Mod erfolgreich geladen!");
+        }
+
+        private void OnbHapticsLoadedCompleted()
+        {
+            LuaCsLogger.LogMessage("bHaptics Player connected!");
+            BhapticsSDK2Wrapper.play("game_start");
         }
 
         public void OnLoadCompleted()
@@ -47,7 +56,7 @@ namespace BarotraumabHaptics
             }
 
             if (BhapticsSDK2Wrapper.wsIsConnected())
-                LuaCsLogger.LogMessage("bHaptics Player connected!");
+                OnbHapticsLoadedCompleted();
             else
                 LuaCsLogger.LogError("bHaptics Player has not been connected successfully! Make sure bHaptics Player is running in the background!");
         }
