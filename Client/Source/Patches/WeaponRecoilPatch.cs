@@ -22,15 +22,17 @@ namespace BarotraumabHaptics.Source.Patches
             bool isRightHand = character.Inventory.IsInLimbSlot(weapon, InvSlotType.RightHand);
 
             string? hand = WeaponsManager.GetWeaponHand(isLeftHand, isRightHand);
-            WeaponsManager.WeaponType weaponType = WeaponsManager.GetWeaponType(weapon);
-            if (hand == null || weaponType == WeaponsManager.WeaponType.None)
+            WeaponsManager.RangedWeaponType weaponType = WeaponsManager.GetRangedWeaponType(weapon);
+            if (hand == null || weaponType == WeaponsManager.RangedWeaponType.None)
                 return;
 
             string eventId = $"recoil_{weaponType.ToString().ToLowerInvariant()}_{hand}";
-            if(weaponType != WeaponsManager.WeaponType.Unknown)
+            if(weaponType != WeaponsManager.RangedWeaponType.Unknown)
                 HapticManager.PlayEffect(eventId);
 
+#if DEBUG
             LuaCsLogger.LogMessage($"[bHaptics] Weapon: {weapon.Prefab.Identifier} | Left: {isLeftHand} | Right: {isRightHand}");
+#endif
         }
     }
 }
