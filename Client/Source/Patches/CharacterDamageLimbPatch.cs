@@ -10,6 +10,9 @@ namespace BarotraumabHaptics.Source.Patches
     [HarmonyPatch(typeof(Character), "DamageLimb")]
     internal static class CharacterDamageLimbPatch
     {
+
+        private const float MINIMUM_DAMAGE = 1f;
+
         [HarmonyPostfix]
         private static void Postfix(Character __instance, Vector2 worldPosition, Limb hitLimb, AttackResult __result)
         {
@@ -23,6 +26,9 @@ namespace BarotraumabHaptics.Source.Patches
                 return;
 
             if (HapticManager.IsExplosionActive)
+                return;
+
+            if (__result.Damage < MINIMUM_DAMAGE)
                 return;
 
             float relativeX = worldPosition.X - hitLimb.WorldPosition.X;
