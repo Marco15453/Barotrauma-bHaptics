@@ -13,8 +13,8 @@ namespace BarotraumabHaptics
         private Harmony? harmony;
         private readonly Stopwatch _connectionTimer = Stopwatch.StartNew();
 
-        private string bHaptics_apiKey = "6x9EqIMqD7SexibiynMN";
-        private string bHaptics_applicationKey = "6b17d09064e0f1a748ba1484";
+        private readonly string bHaptics_apiKey = "6x9EqIMqD7SexibiynMN";
+        private readonly string bHaptics_applicationKey = "6b17d09064e0f1a748ba1484";
 
         public void Initialize()
         {
@@ -27,7 +27,7 @@ namespace BarotraumabHaptics
 
             ConnectionManager.StateChanged += OnConnectionStateChanged;
 
-            LuaCsLogger.LogMessage("bHaptics Mod erfolgreich geladen!");
+            LuaCsLogger.LogMessage("Barotrauma bHaptics Integration loaded successfully");
         }
 
         public void OnLoadCompleted()

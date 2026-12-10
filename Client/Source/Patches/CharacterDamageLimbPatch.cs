@@ -22,6 +22,9 @@ namespace BarotraumabHaptics.Source.Patches
             if (hitLimb == null || __result.Damage <= 0)
                 return;
 
+            if (HapticManager.IsExplosionActive)
+                return;
+
             float relativeX = worldPosition.X - hitLimb.WorldPosition.X;
             float relativeY = worldPosition.Y - hitLimb.WorldPosition.Y;
             float facingX = relativeX * __instance.AnimController.Dir;

@@ -1,0 +1,55 @@
+﻿using Barotrauma;
+using BarotraumabHaptics.Source.Managers;
+using HarmonyLib;
+using Microsoft.Xna.Framework;
+
+namespace BarotraumabHaptics.Source.Patches
+{
+    [HarmonyPatch(typeof(Explosion), nameof(Explosion.Explode))]
+    internal static class ExplosionPatch
+    {
+        [HarmonyPrefix]
+        private static void Prefix(Explosion __instance, Vector2 worldPosition)
+        {
+            Character character = Character.Controlled;
+
+            if (character == null || character.IsDead)
+                return;
+
+            if (__instance.CameraShake <= 0f || __instance.CameraShakeRange <= 0f)
+                return;
+
+            float radius = __instance.CameraShakeRange * 2f;
+            float distance = Vector2.Distance(character.WorldPosition, worldPosition);
+
+            if (distance >= radius)
+                return;
+
+            float normalized = Math.Clamp(distance / radius, 0f, 1f);
+            float intensity = MathF.Pow(1f - normalized, 2f);
+            Vector2 relativePosition = worldPosition - character.WorldPosition;
+            float facingX = relativePosition.X * character.AnimController.Dir;
+            float angleX = facingX < 0f ? 180f : 0f;
+
+            HapticManager.PlayEffect("explosion", intensity, 1f, angleX);
+            HapticManager.IsExplosionActive = true;
+
+#if DEBUG
+            LuaCsLogger.LogMessage(
+                $"[bHaptics] Explosion | " +
+                $"Distance: {distance:F2} | " +
+                $"Radius: {radius:F2} | " +
+                $"Intensity: {intensity:P0} | " +
+                $"CameraShake: {__instance.CameraShake} | " +
+                $"Direction: {(angleX == 0f ? "Front" : "Back")}"
+            );
+#endif
+        }
+
+        [HarmonyFinalizer]
+        private static void Finalizer()
+        {
+            HapticManager.IsExplosionActive = false;
+        }
+    }
+}
