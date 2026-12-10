@@ -31,7 +31,7 @@ namespace BarotraumabHaptics.Source.Utilities
             if (height <= 0f)
                 return 0f;
 
-            // DEBUGGING START
+#if DEBUG
             float offsetY = Math.Clamp(
                 localY / height,
                 -0.5f,
@@ -44,7 +44,7 @@ namespace BarotraumabHaptics.Source.Utilities
                 $"Local Y: {localY:F2} | " +
                 $"Offset Y: {offsetY:F3}"
             );
-            // DEBUGGING END
+#endif
 
             return Math.Clamp(
                 localY / height,
