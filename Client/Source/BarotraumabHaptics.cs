@@ -42,6 +42,8 @@ namespace BarotraumabHaptics
 
         public void OnUpdate(double deltaTime)
         {
+            HealthManager.Update(deltaTime);
+
             if (_connectionTimer.ElapsedMilliseconds < 1000)
                 return;
 
