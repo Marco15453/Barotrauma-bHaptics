@@ -10,6 +10,9 @@ namespace BarotraumabHaptics
 {
     public partial class BarotraumabHaptics : IAssemblyPlugin, IEventUpdate
     {
+        public IConfigService ConfigService { get; set; }
+        public IPluginManagementService PluginService { get; set; }
+
         private Harmony? harmony;
         private readonly Stopwatch _connectionTimer = Stopwatch.StartNew();
 
@@ -18,6 +21,15 @@ namespace BarotraumabHaptics
 
         public void Initialize()
         {
+            if(!PluginService.TryGetPackageForPlugin<BarotraumabHaptics>(out var package))
+            {
+                LuaCsLogger.LogError($"[bHaptics] Failed to find content package.");
+                return;
+            }
+
+            if (!ConfigurationManager.Initialize(ConfigService, package))
+                return;
+
             BhapticsSDK2Wrapper.registryAndInit(bHaptics_apiKey, bHaptics_applicationKey, "Barotrauma");
 
             LuaCsSetup.Instance.EventService.Subscribe<IEventUpdate>(this);

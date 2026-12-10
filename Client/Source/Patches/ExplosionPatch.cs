@@ -11,6 +11,9 @@ namespace BarotraumabHaptics.Source.Patches
         [HarmonyPrefix]
         private static void Prefix(Explosion __instance, Vector2 worldPosition)
         {
+            if (!ConfigurationManager.ExplosionEnabled.Value)
+                return;
+
             Character character = Character.Controlled;
 
             if (character == null || character.IsDead)
@@ -30,6 +33,8 @@ namespace BarotraumabHaptics.Source.Patches
             Vector2 relativePosition = worldPosition - character.WorldPosition;
             float facingX = relativePosition.X * character.AnimController.Dir;
             float angleX = facingX < 0f ? 180f : 0f;
+
+            intensity *= ConfigurationManager.ExplosionIntensity.Value;
 
             HapticManager.PlayEffect("explosion", intensity, 1f, angleX);
             HapticManager.IsExplosionActive = true;

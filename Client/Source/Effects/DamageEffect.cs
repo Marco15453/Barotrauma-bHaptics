@@ -1,4 +1,5 @@
 ﻿using Barotrauma;
+using BarotraumabHaptics.Source.Managers;
 
 namespace BarotraumabHaptics.Source.Effects
 {
@@ -25,8 +26,10 @@ namespace BarotraumabHaptics.Source.Effects
             if (damage <= 0f)
                 return 0f;
 
-            float normalized = Math.Clamp(damage / 50, 0f, 1f);
-            return Math.Clamp(MathF.Sqrt(normalized), 0.15f, 1f);
+            float normalized = Math.Clamp(damage / ConfigurationManager.MaximumIntensityDamage.Value, 0f, 1f);
+            float intensity = Math.Clamp(MathF.Sqrt(normalized), 0.15f, 1f);
+            intensity += ConfigurationManager.DamageIntensity.Value;
+            return intensity;
         }
 
         public static DAMAGE_EVENT GetDamageEvent(LimbType limb)

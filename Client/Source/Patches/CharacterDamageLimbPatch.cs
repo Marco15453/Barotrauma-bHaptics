@@ -1,21 +1,23 @@
 ﻿using Barotrauma;
 using BarotraumabHaptics.Source.Managers;
 using HarmonyLib;
+using Microsoft.CodeAnalysis.Operations;
 using Microsoft.Xna.Framework;
 using static BarotraumabHaptics.Source.Effects.DamageEffect;
 using static BarotraumabHaptics.Source.Utilities.Methods;
 
 namespace BarotraumabHaptics.Source.Patches
 {
+    
     [HarmonyPatch(typeof(Character), "DamageLimb")]
     internal static class CharacterDamageLimbPatch
     {
-
-        private const float MINIMUM_DAMAGE = 1f;
-
         [HarmonyPostfix]
         private static void Postfix(Character __instance, Vector2 worldPosition, Limb hitLimb, AttackResult __result)
         {
+            if (!ConfigurationManager.DamageEnabled.Value)
+                return;
+
             if (Character.Controlled == null)
                 return;
 
@@ -28,7 +30,7 @@ namespace BarotraumabHaptics.Source.Patches
             if (HapticManager.IsExplosionActive)
                 return;
 
-            if (__result.Damage < MINIMUM_DAMAGE)
+            if (__result.Damage < ConfigurationManager.MinimumDamage.Value)
                 return;
 
             float relativeX = worldPosition.X - hitLimb.WorldPosition.X;

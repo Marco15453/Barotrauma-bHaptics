@@ -11,15 +11,21 @@ namespace BarotraumabHaptics.Source.Managers
     {
         private static double _heartbeatTimer;
 
-        private const float HEALTH_THRESHOLD = 0.5f;
-        private const float OXYGEN_THRESHOLD = 50f;
+        private static float HEALTH_THRESHOLD = ConfigurationManager.HealthThreshold.Value;
+        private static float OXYGEN_THRESHOLD = ConfigurationManager.OxygenThreshold.Value;
 
-        private const float MIN_BPM = 70f;
-        private const float MAX_BPM = 150f;
+        private static float MIN_BPM = ConfigurationManager.MinimumBPM.Value;
+        private static float MAX_BPM = ConfigurationManager.MaximumBPM.Value;
 
         public static void Update(double deltaTime)
         {
             Character character = Character.Controlled;
+
+            if(!ConfigurationManager.IsInitialized || !ConfigurationManager.Enabled.Value || !ConfigurationManager.HeartbeatEnabled.Value)
+            {
+                Reset();
+                return;
+            }
 
             if(character == null || character.IsDead || !ConnectionManager.IsConnected)
             {
@@ -43,7 +49,7 @@ namespace BarotraumabHaptics.Source.Managers
             }
 
             float bpm = MIN_BPM + (MAX_BPM - MIN_BPM) * stress;
-            float intensity = 0.6f + 0.4f * stress;
+            float intensity = (0.6f + 0.4f * stress) * ConfigurationManager.HeartbeatIntensity.Value;
             double interval = 60 / bpm;
             _heartbeatTimer -= deltaTime;
 

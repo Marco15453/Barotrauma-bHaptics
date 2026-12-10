@@ -14,6 +14,11 @@ namespace BarotraumabHaptics.Source.Managers
             if (!CanPlayEffect)
                 return -1;
 
+            if (!ConfigurationManager.IsInitialized || !ConfigurationManager.Enabled.Value)
+                return -1;
+
+            intensity = Math.Clamp(intensity * ConfigurationManager.GlobalIntensity.Value, 0f, 1f);
+             
             try
             {
                 return BhapticsSDK2Wrapper.playParam(eventId, -1, intensity, duration, angleX, offsetY);

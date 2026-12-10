@@ -11,6 +11,9 @@ namespace BarotraumabHaptics.Source.Patches
         [HarmonyPostfix]
         private static void Postfix(RangedWeapon __instance, Character character, bool __result)
         {
+            if (!ConfigurationManager.RangedRecoilEnabled.Value)
+                return;
+
             if (!__result)
                 return;
 
@@ -28,7 +31,7 @@ namespace BarotraumabHaptics.Source.Patches
 
             string eventId = $"recoil_{weaponType.ToString().ToLowerInvariant()}_{hand}";
             if(weaponType != WeaponsManager.RangedWeaponType.Unknown)
-                HapticManager.PlayEffect(eventId);
+                HapticManager.PlayEffect(eventId, ConfigurationManager.RangedRecoilIntensity.Value);
 
 #if DEBUG
             LuaCsLogger.LogMessage($"[bHaptics] Weapon: {weapon.Prefab.Identifier} | Left: {isLeftHand} | Right: {isRightHand}");
