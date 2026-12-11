@@ -30,4 +30,8 @@
       <HintPath>..\Assets\Content\Dependencies\tact-csharp2.dll</HintPath>
     </Reference>
   </ItemGroup>
+
+	<ItemGroup>
+		<AssemblyMetadata Include="BhapticsApiKey" Value="$(BHAPTICS_API_KEY)" />
+	</ItemGroup>
 </Project>

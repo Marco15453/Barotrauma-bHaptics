@@ -11,33 +11,18 @@ namespace BarotraumabHaptics.Source.Utilities
             if (hitLimb.body == null)
                 return 0f;
 
-            float relativeX =
-                worldPosition.X - hitLimb.WorldPosition.X;
-
-            float relativeY =
-                worldPosition.Y - hitLimb.WorldPosition.Y;
-
+            float relativeX = worldPosition.X - hitLimb.WorldPosition.X;
+            float relativeY = worldPosition.Y - hitLimb.WorldPosition.Y;
             float rotation = hitLimb.body.Rotation;
-
-            // Transform world coordinates into local body coordinates
-            float localY =
-                -relativeX * MathF.Sin(rotation) +
-                 relativeY * MathF.Cos(rotation);
-
-            float height = ConvertUnits.ToDisplayUnits(
-                hitLimb.body.GetSize().Y
-            );
+            float localY = -relativeX * MathF.Sin(rotation) + relativeY * MathF.Cos(rotation);
+            float height = ConvertUnits.ToDisplayUnits(hitLimb.body.GetSize().Y);
 
             if (height <= 0f)
                 return 0f;
 
-#if DEBUG
-            float offsetY = Math.Clamp(
-                localY / height,
-                -0.5f,
-                0.5f
-            );
+            float offsetY = Math.Clamp(localY / height, -0.5f, 0.5f);
 
+#if DEBUG
             LuaCsLogger.LogMessage(
                 $"Torso Height: {height:F2} | " +
                 $"Rotation: {rotation:F2} | " +
@@ -45,12 +30,7 @@ namespace BarotraumabHaptics.Source.Utilities
                 $"Offset Y: {offsetY:F3}"
             );
 #endif
-
-            return Math.Clamp(
-                localY / height,
-                -0.5f,
-                0.5f
-            );
+            return offsetY;
         }
     }
 }

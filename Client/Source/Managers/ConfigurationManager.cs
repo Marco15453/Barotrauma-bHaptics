@@ -48,6 +48,12 @@ namespace BarotraumabHaptics.Source.Managers
         public static ISettingBase<bool> ElectricShockEnabled { get; private set; }
         public static ISettingRangeBase<float> ElectricShockIntensity { get; private set; }
 
+        public static ISettingBase<bool> FireEnabled { get; private set; }
+        public static ISettingRangeBase<float> FireIntensity { get; private set; }
+
+        public static ISettingBase<bool> CPREnabled { get; private set; }
+        public static ISettingRangeBase<float> CPRIntensity { get; private set; }
+
         public static bool IsInitialized { get; private set; }
 
         public static bool Initialize(IConfigService service, ContentPackage package)
@@ -92,6 +98,12 @@ namespace BarotraumabHaptics.Source.Managers
 
                 ElectricShockEnabled = GetSetting<ISettingBase<bool>>(service, package, nameof(ElectricShockEnabled));
                 ElectricShockIntensity = GetSetting<ISettingRangeBase<float>>(service, package, nameof(ElectricShockIntensity));
+
+                FireEnabled = GetSetting<ISettingBase<bool>>(service, package, nameof(FireEnabled));
+                FireIntensity = GetSetting<ISettingRangeBase<float>>(service, package, nameof(FireIntensity));
+
+                CPREnabled = GetSetting<ISettingBase<bool>>(service, package, nameof(CPREnabled));
+                CPRIntensity = GetSetting<ISettingRangeBase<float>>(service, package, nameof(CPRIntensity));
 
                 IsInitialized = true;
 

@@ -4,6 +4,7 @@ using Barotrauma.LuaCs.Events;
 using BarotraumabHaptics.Source.Managers;
 using HarmonyLib;
 using System.Diagnostics;
+using System.Reflection;
 using tact_csharp2;
 
 namespace BarotraumabHaptics
@@ -16,7 +17,6 @@ namespace BarotraumabHaptics
         private Harmony? harmony;
         private readonly Stopwatch _connectionTimer = Stopwatch.StartNew();
 
-        private readonly string bHaptics_apiKey = "6x9EqIMqD7SexibiynMN";
         private readonly string bHaptics_applicationKey = "6b17d09064e0f1a748ba1484";
 
         public void Initialize()
@@ -30,14 +30,19 @@ namespace BarotraumabHaptics
             if (!ConfigurationManager.Initialize(ConfigService, package))
                 return;
 
-            BhapticsSDK2Wrapper.registryAndInit(bHaptics_apiKey, bHaptics_applicationKey, "Barotrauma");
+            var key = Assembly.GetExecutingAssembly().GetCustomAttributes<AssemblyMetadataAttribute>().FirstOrDefault(a => a.Key == "BhapticsApiKey")?.Value;
+            if (string.IsNullOrEmpty(key))
+            {
+                LuaCsLogger.LogError("[bHaptics] Unable to load apiKey!");
+                return;
+            }
+
+            BhapticsSDK2Wrapper.registryAndInit(key, bHaptics_applicationKey, "Barotrauma");
 
             LuaCsSetup.Instance.EventService.Subscribe<IEventUpdate>(this);
 
             harmony = new Harmony("com.ifnotpetya.barotraumabhaptics");
             harmony.PatchAll();
-
-            
 
             ConnectionManager.StateChanged += OnConnectionStateChanged;
 

@@ -1,9 +1,4 @@
 ﻿using Barotrauma;
-using System;
-using System.Collections.Generic;
-using System.Linq;
-using System.Text;
-using System.Threading.Tasks;
 
 namespace BarotraumabHaptics.Source.Managers
 {
@@ -11,11 +6,7 @@ namespace BarotraumabHaptics.Source.Managers
     {
         private static double _heartbeatTimer;
 
-        private static float HEALTH_THRESHOLD = ConfigurationManager.HealthThreshold.Value;
-        private static float OXYGEN_THRESHOLD = ConfigurationManager.OxygenThreshold.Value;
-
-        private static float MIN_BPM = ConfigurationManager.MinimumBPM.Value;
-        private static float MAX_BPM = ConfigurationManager.MaximumBPM.Value;
+        public static double CPRCountdown = 0.0d;
 
         public static void Update(double deltaTime)
         {
@@ -33,12 +24,18 @@ namespace BarotraumabHaptics.Source.Managers
                 return;
             }
 
+            if (CPRCountdown > 0d)
+                CPRCountdown = Math.Max(CPRCountdown - deltaTime, 0d);
+
+            if (CPRCountdown > 0d)
+                return;
+
             float health = Math.Clamp(character.Vitality / character.MaxVitality, 0f, 1f);
             float oxygen = Math.Clamp(character.Oxygen, 0f, 100f);
 
 
-            float healthStress = Math.Clamp(1f - health / HEALTH_THRESHOLD, 0f, 1f);
-            float oxygenStress = Math.Clamp(1f - oxygen / OXYGEN_THRESHOLD, 0f, 1f);
+            float healthStress = Math.Clamp(1f - health / ConfigurationManager.HealthThreshold.Value, 0f, 1f);
+            float oxygenStress = Math.Clamp(1f - oxygen / ConfigurationManager.OxygenThreshold.Value, 0f, 1f);
 
             float stress = MathF.Max(healthStress, oxygenStress);
             
@@ -48,7 +45,7 @@ namespace BarotraumabHaptics.Source.Managers
                 return;
             }
 
-            float bpm = MIN_BPM + (MAX_BPM - MIN_BPM) * stress;
+            float bpm = ConfigurationManager.MinimumBPM.Value + (ConfigurationManager.MaximumBPM.Value - ConfigurationManager.MinimumBPM.Value) * stress;
             float intensity = (0.6f + 0.4f * stress) * ConfigurationManager.HeartbeatIntensity.Value;
             double interval = 60 / bpm;
             _heartbeatTimer -= deltaTime;

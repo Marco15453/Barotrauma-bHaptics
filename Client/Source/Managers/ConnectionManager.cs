@@ -11,7 +11,6 @@ namespace BarotraumabHaptics.Source.Managers
             PlayerNotInstalled,
             PlayerNotRunning,
             Disconnected,
-            Connecting,
             Connected,
             Disposed
         }

@@ -1,7 +1,6 @@
 ﻿using Barotrauma;
 using BarotraumabHaptics.Source.Managers;
 using HarmonyLib;
-using Microsoft.CodeAnalysis.Operations;
 using Microsoft.Xna.Framework;
 using static BarotraumabHaptics.Source.Effects.DamageEffect;
 using static BarotraumabHaptics.Source.Utilities.Methods;
@@ -18,13 +17,7 @@ namespace BarotraumabHaptics.Source.Patches
             if (!ConfigurationManager.DamageEnabled.Value)
                 return;
 
-            if (Character.Controlled == null)
-                return;
-
-            if (__instance != Character.Controlled)
-                return;
-
-            if (hitLimb == null || __result.Damage <= 0)
+            if (Character.Controlled == null || __instance != Character.Controlled || hitLimb == null || __result.Damage <= 0)
                 return;
 
             if (HapticManager.IsExplosionActive)

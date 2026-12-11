@@ -114,4 +114,22 @@
 	<Barotrauma_x0020_bHaptics.ElectricShockIntensity.DisplayName>Intensity</Barotrauma_x0020_bHaptics.ElectricShockIntensity.DisplayName>
 	<Barotrauma_x0020_bHaptics.ElectricShockIntensity.DisplayCategory>08 - Electric Shock</Barotrauma_x0020_bHaptics.ElectricShockIntensity.DisplayCategory>
 	<Barotrauma_x0020_bHaptics.ElectricShockIntensity.Tooltip>Intensity multiplier for electric shock effects.</Barotrauma_x0020_bHaptics.ElectricShockIntensity.Tooltip>
+
+	<!-- 09 - Fire -->
+	<Barotrauma_x0020_bHaptics.FireEnabled.DisplayName>Enabled</Barotrauma_x0020_bHaptics.FireEnabled.DisplayName>
+	<Barotrauma_x0020_bHaptics.FireEnabled.DisplayCategory>09 - Fire</Barotrauma_x0020_bHaptics.FireEnabled.DisplayCategory>
+	<Barotrauma_x0020_bHaptics.FireEnabled.Tooltip>Enable haptic feedback when your character is exposed to fire.</Barotrauma_x0020_bHaptics.FireEnabled.Tooltip>
+
+	<Barotrauma_x0020_bHaptics.FireIntensity.DisplayName>Intensity</Barotrauma_x0020_bHaptics.FireIntensity.DisplayName>
+	<Barotrauma_x0020_bHaptics.FireIntensity.DisplayCategory>09 - Fire</Barotrauma_x0020_bHaptics.FireIntensity.DisplayCategory>
+	<Barotrauma_x0020_bHaptics.FireIntensity.Tooltip>Intensity multiplier for fire-related haptic effects.</Barotrauma_x0020_bHaptics.FireIntensity.Tooltip>
+
+	<!-- 10 - CPR -->
+	<Barotrauma_x0020_bHaptics.CPREnabled.DisplayName>Enabled</Barotrauma_x0020_bHaptics.CPREnabled.DisplayName>
+	<Barotrauma_x0020_bHaptics.CPREnabled.DisplayCategory>09 - Fire</Barotrauma_x0020_bHaptics.CPREnabled.DisplayCategory>
+	<Barotrauma_x0020_bHaptics.CPREnabled.Tooltip>Enable haptic feedback when your character is exposed to fire.</Barotrauma_x0020_bHaptics.CPREnabled.Tooltip>
+
+	<Barotrauma_x0020_bHaptics.CPRIntensity.DisplayName>Intensity</Barotrauma_x0020_bHaptics.CPRIntensity.DisplayName>
+	<Barotrauma_x0020_bHaptics.CPRIntensity.DisplayCategory>09 - Fire</Barotrauma_x0020_bHaptics.CPRIntensity.DisplayCategory>
+	<Barotrauma_x0020_bHaptics.CPRIntensity.Tooltip>Intensity multiplier for fire-related haptic effects.</Barotrauma_x0020_bHaptics.CPRIntensity.Tooltip>
 </infotexts>

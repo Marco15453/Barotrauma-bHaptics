@@ -1,0 +1,56 @@
+﻿using Barotrauma;
+using BarotraumabHaptics.Source.Managers;
+using HarmonyLib;
+
+namespace BarotraumabHaptics.Source.Patches
+{
+    [HarmonyPatch(typeof(HumanoidAnimController), nameof(HumanoidAnimController.UpdateCPR))]
+    internal static class HumanoidAnimControllerPatch
+    {
+        [HarmonyPrefix]
+        public static void Prefix(float ___cprPumpTimer, out float __state)
+        {
+            __state = ___cprPumpTimer;
+        }
+
+        [HarmonyPostfix]
+        public static void Postfix(Character ___character, float ___cprPumpTimer, float __state)
+        {
+            if (!ConfigurationManager.IsInitialized || !ConfigurationManager.CPREnabled.Value)
+                return;
+
+            if (__state <= ___cprPumpTimer)
+                return;
+
+            if (___character == null || ___character.SelectedCharacter == null || Character.Controlled == null)
+                return;
+
+            Character rescuer = ___character;
+            Character patient = ___character.SelectedCharacter;
+            Character localPlayer = Character.Controlled;
+
+            if (localPlayer.IsDead)
+                return;
+
+            if (rescuer != localPlayer && patient != localPlayer)
+                return;
+
+            // CPR on yourself!
+            if (localPlayer == patient)
+            {
+                HealthManager.CPRCountdown = 1.2d;
+                HapticManager.PlayEffect("receive_cpr", ConfigurationManager.CPRIntensity.Value);
+            }
+
+            // CPR on a other Person!
+            if (localPlayer == rescuer)
+                HapticManager.PlayEffect("perform_cpr", ConfigurationManager.CPRIntensity.Value);
+
+#if DEBUG
+            LuaCsLogger.Log(
+                $"Rescuer: {rescuer.Name} | Patient: {patient.Name} | LocalPlayer: {localPlayer.Name} | Before: {__state} | After: {___cprPumpTimer}"    
+            );
+#endif
+        }
+    }
+}

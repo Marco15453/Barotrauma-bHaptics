@@ -38,5 +38,13 @@
 
 		<Setting Name="ElectricShockEnabled" Type="bool" Value="true" />
 		<Setting Name="ElectricShockIntensity" Type="rangeFloat" Value="1.0" Min="0.0" Max="1.0" Steps="21" />
+
+		<!-- Fire -->
+		<Setting Name="FireEnabled" Type="bool" Value="true" />
+		<Setting Name="FireIntensity" Type="rangeFloat" Value="1.0" Min="0.0" Max="1.0" Steps="21" />
+		
+		<!-- CPR -->
+		<Setting Name="CPREnabled" Type="bool" Value="true" />
+		<Setting Name="CPRIntensity" Type="rangeFloat" Value="1.0" Min="0.0" Max="1.0" Steps="21" />
     </Settings>
 </Configuration>
