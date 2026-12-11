@@ -105,4 +105,13 @@
 	<Barotrauma_x0020_bHaptics.DeathHeartbeatIntensity.DisplayCategory>07 - Death Heartbeat</Barotrauma_x0020_bHaptics.DeathHeartbeatIntensity.DisplayCategory>
 	<Barotrauma_x0020_bHaptics.DeathHeartbeatIntensity.Tooltip>Intensity multiplier for the death heartbeat effect.</Barotrauma_x0020_bHaptics.DeathHeartbeatIntensity.Tooltip>
 
+
+	<!-- 08 - Electric Shock -->
+	<Barotrauma_x0020_bHaptics.ElectricShockEnabled.DisplayName>Enabled</Barotrauma_x0020_bHaptics.ElectricShockEnabled.DisplayName>
+	<Barotrauma_x0020_bHaptics.ElectricShockEnabled.DisplayCategory>08 - Electric Shock</Barotrauma_x0020_bHaptics.ElectricShockEnabled.DisplayCategory>
+	<Barotrauma_x0020_bHaptics.ElectricShockEnabled.Tooltip>Enable haptic feedback when your character receives an electric shock.</Barotrauma_x0020_bHaptics.ElectricShockEnabled.Tooltip>
+
+	<Barotrauma_x0020_bHaptics.ElectricShockIntensity.DisplayName>Intensity</Barotrauma_x0020_bHaptics.ElectricShockIntensity.DisplayName>
+	<Barotrauma_x0020_bHaptics.ElectricShockIntensity.DisplayCategory>08 - Electric Shock</Barotrauma_x0020_bHaptics.ElectricShockIntensity.DisplayCategory>
+	<Barotrauma_x0020_bHaptics.ElectricShockIntensity.Tooltip>Intensity multiplier for electric shock effects.</Barotrauma_x0020_bHaptics.ElectricShockIntensity.Tooltip>
 </infotexts>

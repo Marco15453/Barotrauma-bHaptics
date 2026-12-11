@@ -37,6 +37,8 @@ namespace BarotraumabHaptics
             harmony = new Harmony("com.ifnotpetya.barotraumabhaptics");
             harmony.PatchAll();
 
+            
+
             ConnectionManager.StateChanged += OnConnectionStateChanged;
 
             LuaCsLogger.LogMessage("Barotrauma bHaptics Integration loaded successfully");

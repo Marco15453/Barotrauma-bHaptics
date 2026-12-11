@@ -35,5 +35,8 @@
 
 		<Setting Name="DeathHeartbeatEnabled" Type="bool" Value="true" />
 		<Setting Name="DeathHeartbeatIntensity" Type="rangeFloat" Value="1.0" Min="0.0" Max="1.0" Steps="21" />
+
+		<Setting Name="ElectricShockEnabled" Type="bool" Value="true" />
+		<Setting Name="ElectricShockIntensity" Type="rangeFloat" Value="1.0" Min="0.0" Max="1.0" Steps="21" />
     </Settings>
 </Configuration>

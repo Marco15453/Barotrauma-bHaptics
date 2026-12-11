@@ -45,6 +45,9 @@ namespace BarotraumabHaptics.Source.Managers
         public static ISettingBase<bool> DeathHeartbeatEnabled { get; private set; }
         public static ISettingRangeBase<float> DeathHeartbeatIntensity { get; private set; }
 
+        public static ISettingBase<bool> ElectricShockEnabled { get; private set; }
+        public static ISettingRangeBase<float> ElectricShockIntensity { get; private set; }
+
         public static bool IsInitialized { get; private set; }
 
         public static bool Initialize(IConfigService service, ContentPackage package)
@@ -86,6 +89,9 @@ namespace BarotraumabHaptics.Source.Managers
 
                 DeathHeartbeatEnabled = GetSetting<ISettingBase<bool>>(service, package, nameof(DeathHeartbeatEnabled));
                 DeathHeartbeatIntensity = GetSetting<ISettingRangeBase<float>>(service, package, nameof(DeathHeartbeatIntensity));
+
+                ElectricShockEnabled = GetSetting<ISettingBase<bool>>(service, package, nameof(ElectricShockEnabled));
+                ElectricShockIntensity = GetSetting<ISettingRangeBase<float>>(service, package, nameof(ElectricShockIntensity));
 
                 IsInitialized = true;
 
