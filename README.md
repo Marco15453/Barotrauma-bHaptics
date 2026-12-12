@@ -92,6 +92,18 @@ Contributions, suggestions and bug reports are welcome.
 
 This is a project I work on in my free time, so updates may not always be regular. If you have an idea for a new haptic effect or notice something that could be improved, feel free to let me know.
 
+## License
+
+Barotrauma bHaptics is licensed under the [PolyForm Noncommercial License 1.0.0](LICENSE).
+
+You are free to use, modify and redistribute this mod for non-commercial purposes under the terms of the license.
+
+Commercial use requires prior permission from the copyright holder.
+
+Third-party libraries, SDKs and assets remain subject to their respective licenses.
+
+Copyright (c) 2026 IfNotPetya.
+
 ## Credits
 
 Thanks to:

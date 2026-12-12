@@ -9,8 +9,9 @@ namespace BarotraumabHaptics.Source.Patches
     internal static class ExplosionPatch
     {
         [HarmonyPrefix]
-        private static void Prefix(Explosion __instance, Vector2 worldPosition)
+        private static void Prefix(Explosion __instance, Vector2 worldPosition, out bool __state)
         {
+            __state = false;
             if (!ConfigurationManager.ExplosionEnabled.Value)
                 return;
 
@@ -19,17 +20,21 @@ namespace BarotraumabHaptics.Source.Patches
             if (character == null || character.IsDead)
                 return;
 
+            if (HapticManager.IsTurretFiring > 0)
+                return;
+
             if (__instance.CameraShake <= 0f || __instance.CameraShakeRange <= 0f)
                 return;
 
-            float radius = __instance.CameraShakeRange * 2f;
+            float radius = __instance.CameraShakeRange;
             float distance = Vector2.Distance(character.WorldPosition, worldPosition);
 
             if (distance >= radius)
                 return;
 
             float normalized = Math.Clamp(distance / radius, 0f, 1f);
-            float intensity = MathF.Pow(1f - normalized, 2f);
+            float shakeFactor = Math.Clamp(__instance.CameraShake / 50, 0f, 1f);
+            float intensity = MathF.Pow(1f - normalized, 2f) * shakeFactor;
             Vector2 relativePosition = worldPosition - character.WorldPosition;
             float facingX = relativePosition.X * character.AnimController.Dir;
             float angleX = facingX < 0f ? 180f : 0f;
@@ -37,7 +42,8 @@ namespace BarotraumabHaptics.Source.Patches
             intensity *= ConfigurationManager.ExplosionIntensity.Value;
 
             HapticManager.PlayEffect("explosion", intensity, 1f, angleX);
-            HapticManager.IsExplosionActive = true;
+            HapticManager.IsExplosionActive++;
+            __state = true;
 
 #if DEBUG
             LuaCsLogger.LogMessage(
@@ -52,9 +58,10 @@ namespace BarotraumabHaptics.Source.Patches
         }
 
         [HarmonyFinalizer]
-        private static void Finalizer()
+        private static void Finalizer(bool __state)
         {
-            HapticManager.IsExplosionActive = false;
+            if(__state)
+                HapticManager.IsExplosionActive--;
         }
     }
 }
