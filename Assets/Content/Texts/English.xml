@@ -126,10 +126,10 @@
 
 	<!-- 10 - CPR -->
 	<Barotrauma_x0020_bHaptics.CPREnabled.DisplayName>Enabled</Barotrauma_x0020_bHaptics.CPREnabled.DisplayName>
-	<Barotrauma_x0020_bHaptics.CPREnabled.DisplayCategory>09 - Fire</Barotrauma_x0020_bHaptics.CPREnabled.DisplayCategory>
-	<Barotrauma_x0020_bHaptics.CPREnabled.Tooltip>Enable haptic feedback when your character is exposed to fire.</Barotrauma_x0020_bHaptics.CPREnabled.Tooltip>
+	<Barotrauma_x0020_bHaptics.CPREnabled.DisplayCategory>10 - CPR</Barotrauma_x0020_bHaptics.CPREnabled.DisplayCategory>
+	<Barotrauma_x0020_bHaptics.CPREnabled.Tooltip>Enable haptic feedback when your character is receiving CPR or performing CPR.</Barotrauma_x0020_bHaptics.CPREnabled.Tooltip>
 
 	<Barotrauma_x0020_bHaptics.CPRIntensity.DisplayName>Intensity</Barotrauma_x0020_bHaptics.CPRIntensity.DisplayName>
-	<Barotrauma_x0020_bHaptics.CPRIntensity.DisplayCategory>09 - Fire</Barotrauma_x0020_bHaptics.CPRIntensity.DisplayCategory>
-	<Barotrauma_x0020_bHaptics.CPRIntensity.Tooltip>Intensity multiplier for fire-related haptic effects.</Barotrauma_x0020_bHaptics.CPRIntensity.Tooltip>
+	<Barotrauma_x0020_bHaptics.CPRIntensity.DisplayCategory>10 - CPR</Barotrauma_x0020_bHaptics.CPRIntensity.DisplayCategory>
+	<Barotrauma_x0020_bHaptics.CPRIntensity.Tooltip>Intensity multiplier for cpr-related haptic effects.</Barotrauma_x0020_bHaptics.CPRIntensity.Tooltip>
 </infotexts>
